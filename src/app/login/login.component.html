@@ -1,0 +1,42 @@
+<!-- Page Header Start -->
+<div class="container-fluid page-header wow fadeIn" data-wow-delay="0.1s" style="padding-bottom: 1rem !important; background: url(../../assets/img/bg-icon.png) !important; ">
+  <div class="container">
+    <div class="section-header text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 500px;">
+      <h1 class="display-5 mb-3">User-Login</h1>
+      <p>
+        Login into portal to access more services.
+      </p>
+    </div>
+    <div *ngIf="errorMessage" class="error">
+      {{ errorMessage }}
+    </div>
+
+    <div class="row g-5 justify-content-center" >
+      <div class="col-lg-3 col-md-12 wow fadeInUp" data-wow-delay="0.1s">
+      </div>
+      <div class="col-lg-6 col-md-12 wow fadeInUp" data-wow-delay="0.5s">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="form-floating">
+              <input id="UserName" type="text" [(ngModel)]="UserName"  class="form-control" placeholder="Enter User Name" aria-label="Text input">
+              <label for="UserName">Enter User Name</label>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-floating">
+              <input id="Password" type="text" [(ngModel)]="Password" class="form-control" placeholder="Enter User password" aria-label="Text input">
+              <label for="Password">Enter User password</label>
+            </div>
+          </div>
+
+          <div class="col-12 text-center">
+            <button (click)="onSubmit()" class="btn btn-primary rounded-pill py-3 px-5" type="button" id="button-addon">Submit</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-12 wow fadeInUp" data-wow-delay="0.1s">
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Page Header End -->

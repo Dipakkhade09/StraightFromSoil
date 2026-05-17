@@ -1,0 +1,82 @@
+<!-- Page Header Start -->
+<div class="container-fluid page-header wow fadeIn" data-wow-delay="0.1s" style="padding-bottom: 1rem !important">
+  <div class="container">
+    <h1 class="display-3 mb-3 animated slideInDown">Add Product</h1>
+    <nav aria-label="breadcrumb animated slideInDown">
+      <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item"><a class="text-body" href="#">Home</a></li>
+        <li class="breadcrumb-item text-dark active" aria-current="page">Add Product</li>
+      </ol>
+    </nav>
+  </div>
+</div>
+<!-- Page Header End -->
+
+<div *ngIf="showAlert" class="alert alert-success alert-dismissible fade show" role="alert">
+  {{ alertMessage }}
+  <button type="button" class="btn-close" (click)="closeAlert()" aria-label="Close"></button>
+</div>
+
+
+<!-- Contact Start -->
+<div class="container-xxl py-6">
+  <div class="container">
+    <div class="section-header text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 500px;">
+      <h1 class="display-5 mb-3">Add Product</h1>
+      <p>
+        At Khade Farm, we believe in bringing you vegetables that are as close to nature as possible. Our produce is
+        grown using sustainable farming practices that prioritize health, purity, and environmental care.
+      </p>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label for="inputState" class="form-label">Select Feature</label>
+        <select id="inputState" class="form-select" [(ngModel)]="selectedItem" (change)="onItemSelected($event)">
+          <option selected>Choose...</option>
+          <option *ngFor="let item of lstourFeatures" [value]="item.featureID">{{ item.title }}</option>
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label for="inputPassword4" class="form-label">Product Title</label>
+        <input id="Title" type="text" class="form-control" [(ngModel)]="lOurProducts.productName" placeholder="Enter Product Title"
+          aria-label="Text input">
+      </div>
+
+      <div class="col-md-6">
+        <label for="inputAddress" class="form-label">Product Original Price</label>
+        <input id="Title" type="text" class="form-control" [(ngModel)]="lOurProducts.productOriginalPrice"
+          placeholder="Enter Product Original Price" aria-label="Text input">
+      </div>
+
+      <div class="col-md-6">
+        <label for="inputAddress2" class="form-label">Product Discount Price</label>
+        <input id="Title" type="text" class="form-control" [(ngModel)]="lOurProducts.productDiscountPrice"
+          placeholder="Enter Product Discount Price" aria-label="Text input">
+      </div>
+
+      <div class="col-md-12">
+        <label for="ProductDescription" class="form-label">Product Description</label>
+        <textarea type="text" class="form-control" id="ProductDescription" [(ngModel)]="lOurProducts.productDescription"
+          placeholder="Enter Product Description"></textarea>
+      </div>
+
+      <div class="col-6">
+        <div class="form-check">
+          <input type="checkbox" [(ngModel)]="lOurProducts.isNewItem" class="form-check-input" id="dropdownCheck">
+          <label class="form-check-label" for="dropdownCheck">
+            Is New Item
+          </label>
+        </div>
+      </div>
+
+      <div class="col-6">
+        <button (click)="submitProduct()" class="btn btn-primary rounded-pill py-3 px-5" type="button"
+          id="button-addon">Submit</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-list-products [lstourProducts]="lstourProducts"></app-list-products>
+<!-- Contact End -->

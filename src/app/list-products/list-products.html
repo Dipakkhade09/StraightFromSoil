@@ -1,0 +1,49 @@
+<div class="section-header text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 500px;">
+  <h1 class="display-5 mb-3">List of Products</h1>
+</div>
+
+<div class="container">
+  <div class="row">
+    <table class="table table-sm table-dark">
+      <thead>
+        <tr>
+          <th scope="col">Product Id</th>
+          <th scope="col">Product Name</th>
+          <th scope="col">Original Price</th>
+          <th scope="col">Discount Price</th>
+          <th scope="col">Description</th>
+          <th scope="col">View</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let OurProducts of lstourProducts; let even = even; let odd = odd"
+          [ngClass]="{'table-primary': even, 'table-secondary': odd }">
+          <th scope="row">{{ OurProducts.productID }}</th>
+          <td>{{ OurProducts.productName | textFormat:'upper' }}</td>
+          <td>{{ OurProducts.productOriginalPrice | currency:'INR' }}</td>
+          <td>{{ OurProducts.productDiscountPrice | currency:'INR' }}</td>
+          <td>{{ OurProducts.productDescription | textFormat:'proper' }}</td>
+          <td><button (click)="openPreview(OurProducts.imageUrl, OurProducts.productName)" class="btn"><i
+                class="bi bi-card-image"></i></button></td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+</div>
+
+<!-- Product Image Modal -->
+<div class="modal fade bd-example-modal-lg" tabindex="-1" [ngClass]="{'show d-block': showModal}" role="dialog"
+  aria-labelledby="myLargeModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5>Product : {{ViewProductName}}</h5>
+        <button (click)="closePreview()">X</button>
+      </div>
+      <div class="modal-body text-center">
+        <img [src]="selectedImage" style="max-width:100%;">
+      </div>
+    </div>
+  </div>
+</div>
